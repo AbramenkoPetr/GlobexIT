@@ -1,0 +1,380 @@
+body{
+    /* background: black; */
+    margin: 0;
+    padding: 0;
+}
+
+
+
+.bckgrnd    {
+    margin-left: auto;
+    margin-right: auto;
+    /* top: -597px; */
+    width: 1280px;
+    /* height: 720px; */
+    background: #FFFFFF;
+    border: #FFFFFF solid 1px;
+    /* background: #BCC3D080; */
+
+}
+
+
+.searsh {
+    width: 1120px;
+    height: 48px;
+    margin-top: 64px;
+    /* margin-top: 8px; */
+    /* margin-left: auto;
+    margin-right: auto; */
+    /* border-radius: 24px;
+    border: 1px;
+    border-color: #D4DEFE; */
+
+    border: 1px solid #D4DEFE;
+    border-radius: 24px;
+    /* overflow: hidden */
+    display: flex;
+    justify-content: space-between;
+    /* position:absolute; */
+}
+
+
+
+.container  {
+    margin-left: auto;
+    margin-right: auto;
+    width: 1121px;
+    height: 732px;
+    top: 64px;
+    left: 80px;
+    gap: 32px;
+    display: block;
+    /* border: 1px solid black; */
+}
+
+.loupe  {
+    width: 24px;
+    height: 24px;
+    margin-top: 15px;
+    margin-right: 22px;
+    /* position: absolute; */
+}
+
+#button-loupe   {
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.card   {
+    width: 312px;
+    height: 314px;
+    /* gap: 24px; */
+    border-radius: 16px;
+    padding: 24px;
+    background: #FFFFFF;
+    box-shadow: 0px 0px 20px 0px #0000001A;
+}
+
+
+
+#content_search {
+    /* margin-left: auto;
+    margin-right: auto; */
+    margin-top: 32px;
+    /* border: 1px solid black; */
+    width: 1121px;
+    /* height: 652px;
+    height: 720px; */
+    gap: 20px;
+    /* overflow: hidden */
+    /* position:absolute; */
+    /* display:wrap; */
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-between;
+}
+
+
+
+#input-searsh   {
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 12px;
+    /* border: 1px solid transparent; */
+    /* border: 0; */
+    border: none;
+    outline:none;
+    font-size:14px;
+    background: none;
+}
+
+
+@font-face {
+    
+    font-family: 'Proxima Nova400';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('./fonts/proxima-nova/files/proxima-nova-latin-400-normal.woff2') format('woff2'), url('./node_modules/@voaii/proxima-nova/files/proxima-nova-latin-400-normal.woff') format('woff'); 
+}
+
+  @font-face {
+    font-family: 'Proxima Nova700';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: url('./fonts/proxima-nova/files/proxima-nova-latin-700-normal.woff2') format('woff2'), url('./node_modules/@voaii/proxima-nova/files/proxima-nova-latin-700-normal.woff') format('woff');
+  }
+
+.name-card  {
+    /* margin-left: 24px; */
+    width: 220px;
+    height: 30px;
+    font-family: Proxima Nova700;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: 0%;
+    /* text-align: center; */
+    color: #262C40;
+
+}
+
+.tlf-email  {
+    /* margin-left: 24px; */
+    margin-top: 24px;
+    width: 162px;
+    height: 60px;
+    gap: 12px;
+
+}
+
+.tlf {
+    width: 149px;
+    height: 24px;
+    gap: 14px;
+    display: flex;
+
+}
+
+.tlf-number {
+    margin-top: auto;
+    margin-bottom: auto;
+    width: 111px;
+    height: 20px
+    font-family: Proxima Nova400;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    color: #8189A3;
+}
+
+.img-tlf    {
+    width: 24px;
+    height: 24px;
+
+}
+
+.tlf-img    {
+    width: 14px;
+    height: 24px;
+    margin-left: 5px;
+    color: #432EAB;
+
+}
+
+.email-cont {
+    margin-top: 12px;
+    width: 162px;
+    height: 24px;
+    /* gap: 14px; */
+    display: flex;
+    /* justify-content: space-between; */
+
+}
+
+.envelope   {
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-right: 14px;
+    width: 24px;
+    height: 14px;
+    top: 5px;
+
+}
+
+.email  {
+    width: 124px;
+    height: 20px;
+    margin-top: auto;
+    margin-bottom: auto;
+    font-family: Proxima Nova400;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    color: #8189A3;
+
+}
+
+#details    {
+    /* position: absolute; */
+    position: fixed;
+    z-index: 99;
+    width: 500px;
+    height: 468px;
+    /* margin- */top: 126px;
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    border-radius: 16px;
+    padding: 24px;
+    gap: 40px;
+    box-shadow: 0px 0px 20px 0px #0000001A;
+    background: #FFFFFF;
+    /* display: none; */
+    /* border: 1px solid black; */
+
+}
+
+
+#name-details   {
+    /* width: 452px; */
+    height: 30px;
+    gap: 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#name-details-text{
+    width: 392px;
+    height: 30px;
+    font-family: Proxima Nova700;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: 0%;
+
+}
+
+#quit   {
+    margin-top: auto;
+    margin-bottom: auto;
+    width: 20px;
+    height: 20px;
+    color: #000000;
+
+}
+
+.info-details   {
+    width: 452px;
+    height: 188px;
+    margin-top: 40px;
+    display: flex;
+
+}
+
+.details-points {
+    
+    width: 137px;
+    height: 176px;
+    gap: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+}
+
+.details-points-content {
+    height: 24px;
+    font-family: Proxima Nova400;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0%;
+    /* text-align: center; */
+    color: #262C40;
+    
+
+}
+
+.details-meanings   {
+    margin-left: 40px;
+    width: 275px;
+    height: 188px;
+    gap: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.details-meanings-content   {
+    font-family: Proxima Nova;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0%;
+    color: #8189A3;
+
+}
+
+.informationis  {
+    margin-top: 40px;
+    width: 452px;
+    height: 90px;
+    gap: 12px;
+
+
+}
+
+.informationis-title    {
+    width: 254;
+    height: 24;
+    font-family: Proxima Nova400;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0%;
+    /* text-align: center; */
+    color: #262C40;
+
+}
+
+.informationis-text {
+    width: 452;
+    height: 54;
+    font-family: Proxima Nova400;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 18px;
+    letter-spacing: 0%;
+
+}
+
+
+
+
+
+
+
+
+
+.hidden {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    width: 1280px;
+    background-color: rgba(188, 195, 208, 0.5);
+    opacity: .6;
+    z-index: 10;
+}

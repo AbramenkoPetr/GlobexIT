@@ -1,0 +1,34 @@
+<!doctype html>
+
+<html>
+
+<head>
+<meta charset="UTF-8" />
+</head>
+
+<% Response.Write('<div>Список сотрудников:</div>');%>
+</br>
+<% try {
+            personArray = XQuery("for $elem in collaborators return $elem");
+            // personArray является массивом объектов Сотрудник, отобранных запросом. Запрос отбирает всех сотрудников.
+            
+            if (ArrayCount (personArray) == 0) Response.Write('<div>Объект не найден!</div>')
+		//else Response.Write('<div>ArrayCount '+ArrayCount (personArray)+'</div>');
+
+            
+      }
+      catch (err){ 
+            Response.Write('<div>Ошибка! '+err+'</div>');
+      };
+	for ( elem in personArray )
+
+	{
+		Response.Write('<div>'+elem.fullname+'</div>');
+	}
+	
+ %>
+
+</html>
+
+
+

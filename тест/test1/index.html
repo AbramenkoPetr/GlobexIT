@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">  
+</head>
+<body>
+    
+
+<div class="bckgrnd">
+    <div class="container">
+        <div>
+        <div class="searsh">
+            <input type="text" name="login" autofocus="autofocus" id="input-searsh"{ border:none}/>
+            <div class="loupe">
+                <button id="button-loupe" onclick="input_searsh()"><img src="img/Union.png" alt="loupe"></button>
+            </div>
+        </div>
+        </div>
+        <div id="content_search">
+        </div>
+    </div>
+    <div id="details" style="display: none;">   
+        <div id="name-details">
+            <div id="name-details-text">Евгения Савченко</div>
+            <div id="quit"><img src="img/quit.png" alt="quit" id="quit"></div>
+        </div>
+        <div class="info-details">
+            <div class="details-points">
+                <div class="details-points-content">Телефон:</div>
+                <div class="details-points-content">Почта:</div>
+                <div class="details-points-content">Дата приема:</div>
+                <div class="details-points-content">Должность:</div>
+                <div class="details-points-content">Подразделение:</div>
+    
+            </div>
+            <div class="details-meanings">
+                <div id="details-meanings-tlf" class="details-meanings-content">+7 (918) 078-17-05</div>
+                <div id="details-meanings-email" class="details-meanings-content">yysavch1@mts.ru</div>
+                <div id="details-meanings-date" class="details-meanings-content">15.10.2020</div>
+                <div id="details-meanings-position" class="details-meanings-content">Дизайнер</div>
+                <div id="details-meanings-depart" class="details-meanings-content">Трайб автоматизированных систем контактных центров</div>
+            </div>
+    
+        </div>
+        <div class="informationis">
+            <div class="informationis-title">Дополнительная информация:</div>
+            <div class="informationis-text">
+                Разработчики используют текст в качестве заполнителя макта страницы. 
+                Разработчики используют текст в качестве заполнителя макта страницы.
+            </div>
+        </div>
+    </div>
+</div>
+<div class="hidden" style="display: none;"></div>
+
+</body>
+</html>
+
+<script>
+    window.onbeforeunload = function() { window.scrollTo(0, 0); }
+    let element = document.getElementById("content_search");
+    let array_item=[];
+    let view_details = false;
+    //ввод строки поиска, получение массива данных и отображение карточек
+    function input_searsh() {
+        array_item=[];
+        element.innerHTML = '';
+        const elem = document.getElementById("input-searsh");
+        var itm_input = elem.value;
+        elem.value = '';
+        
+        fetch('http://127.0.0.1:3000?term='+ itm_input, {
+        method: 'GET',
+        headers: {'Content-Type': 'application/json'},
+        })
+        .then(res => res.json())
+        .then(data => (
+            //console.log(data)
+            data.forEach(function(elem, index) {
+                array_item[index]=elem;
+                //console.log(elem, index)
+                //element.innerHTML += '<div>' +elem.id+" "+elem.status+" "+elem.theme+" "+'</div>'
+                element.innerHTML +=
+                `<div class="card" onclick="detail(`+index+`)">
+                <div class="name-card">`+elem.name+`</div>
+                <div class="tlf-email">
+                    <div class="tlf">
+                        <div class="img-tlf"><img src="img/tlf.png" alt="tlf" class="tlf-img"></div>
+                        <div class="tlf-number">`+elem.phone+`</div>
+                    </div>
+                    <div class="email-cont">
+                        <img src="img/envelope.png" alt="" class="envelope">
+                        <div class="email">`+elem.email+`</div>
+
+                    </div>
+
+                </div>
+
+            </div>`
+
+            })
+            
+        ))
+        console.log('array_item ', array_item);
+        return array_item;
+    }
+
+    //детализация картоки
+    function detail(i)  {
+        if(view_details) return;
+
+        //getElementById('bckgrnd').style.backgroundColor = '#BCC3D080';
+        const el_bckgrnd = document.querySelector('.bckgrnd');
+        el_bckgrnd.style.Color = '#BCC3D080';
+        el_bckgrnd.style.zIndex = 10;
+        let kol = 0;
+        console.log('i ', i);
+        //console.log('array_item ', array_item);
+        //console.log('array_item[i] ', array_item[i]);
+
+        const name_detais = document.getElementById('name-details-text');
+        //console.log('name_detais ', name_detais);
+
+        document.getElementById('name-details-text').innerText = array_item[i].name;
+        document.getElementById('details-meanings-tlf').innerText = array_item[i].phone;
+        document.getElementById('details-meanings-email').innerText = array_item[i].email;
+        document.getElementById('details-meanings-date').innerText = array_item[i].hire_date;
+        document.getElementById('details-meanings-position').innerText = array_item[i].position_name;
+        document.getElementById('details-meanings-depart').innerText = array_item[i].department;
+        document.querySelector( '#details').style.display = 'block'
+        view_details = true;
+        const element_bckgrnd = document.querySelector( '.bckgrnd' );
+        let height = element.offsetHeight +149;
+        if (height <= 732) height = 732 + 149;
+        console.log('height ', height);
+        const element_hidden = document.querySelector( '.hidden' );
+        element_hidden.style.display = 'block';
+        element_hidden.style.height = height+'px';
+        const div = document.querySelector( '#details');
+        
+ 
+        
+        let fun = function click_doc(e)   {
+            const elemId = e.target.id;
+            //console.log(elemId);
+            const withinBoundaries = e.composedPath().includes(div);
+            //console.log('withinBoundaries ', withinBoundaries, 'kol ', kol);
+
+            if ( (! withinBoundaries && kol>0) || elemId === 'quit' ) {
+                
+            var style_display = div.style.display;
+            var display = getComputedStyle(document.getElementById('details')).display;
+            console.log('div.style.display ', style_display, display);
+            if (display != 'none') div.style.display = 'none'; // скрываем элемент т к клик был за его пределами
+            element_hidden.style.display = 'none';
+            view_details = false;
+            window.removeEventListener( 'click', fun);
+            }
+            kol=kol+1;
+        }
+        window.addEventListener( 'click', fun )
+    }
+    
+</script>
+
+
